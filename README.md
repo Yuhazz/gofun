@@ -1,6 +1,5 @@
 # Gofun — 多主办方活动票务平台
 
-> 草稿状态：基于仓库现有代码结构与文档（`docs/order-pipeline.md`、`docs/load-testing-interview.md`、`PERFORMANCE_NUMBERS.md`）整理，待账号找回后替换仓库根目录 README。运行命令按仓库现有 `docker-compose.yml` / `.env.example` 写就，本次整理未实际启动验证，上线前请本人跑通一遍。
 
 用户找演出、买票；主办方卖票、看转化；平台审批上架、盯系统健康。项目重点不在 CRUD，而在**限时开售（rush sale）场景下的库存一致性、订单异步确认与故障恢复**：抢票请求先被快速受理并落库，再由消息队列异步确认，任何一步失败都有可重驱动的恢复路径。
 
